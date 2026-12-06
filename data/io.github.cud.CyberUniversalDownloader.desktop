@@ -1,0 +1,11 @@
+[Desktop Entry]
+# Cyber Universal Downloader (CUD) | Author: www.tca.ac.tz <https://www.tca.ac.tz> | License: MIT
+Type=Application
+Name=Cyber Universal Downloader
+GenericName=Download Manager
+Comment=Download files, videos, torrents and websites
+Exec=/usr/bin/cud gui --foreground
+Icon=io.github.cud.CyberUniversalDownloader
+Terminal=false
+Categories=Network;FileTransfer;GTK;
+Keywords=download;video;torrent;website;mirror;yt-dlp;aria2;

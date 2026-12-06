@@ -1,0 +1,16 @@
+Source: cyber-universal-downloader
+Section: net
+Priority: optional
+Maintainer: www.tca.ac.tz <info@tca.ac.tz>
+Build-Depends: debhelper-compat (= 13), dh-python, python3-all, python3-setuptools, pybuild-plugin-pyproject
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+
+Package: cyber-universal-downloader
+Architecture: all
+Depends: ${python3:Depends}, ${misc:Depends}, python3-gi, gir1.2-gtk-4.0, aria2, httrack, yt-dlp
+Recommends: python3-keyring
+Suggests: gallery-dl
+Description: universal download manager (GTK 4)
+ Downloads files, media and websites using yt-dlp, aria2, HTTrack and a
+ built-in adaptive website crawler, with a queue, history and a `cud` command line.

@@ -1,0 +1,16 @@
+#!/usr/bin/make -f
+export PYBUILD_NAME=cud
+
+%:
+	dh $@ --with python3 --buildsystem=pybuild
+
+override_dh_auto_test:
+	cd $(CURDIR) && python3 -m unittest discover -s tests -t .
+
+override_dh_install:
+	dh_install
+	install -Dm644 data/io.github.cud.CyberUniversalDownloader.desktop debian/cyber-universal-downloader/usr/share/applications/io.github.cud.CyberUniversalDownloader.desktop
+	install -Dm644 data/io.github.cud.CyberUniversalDownloader.metainfo.xml debian/cyber-universal-downloader/usr/share/metainfo/io.github.cud.CyberUniversalDownloader.metainfo.xml
+	for s in 48 64 128 256 512; do \
+	  install -Dm644 src/cud/gui/assets/icons/hicolor/$${s}x$${s}/apps/io.github.cud.CyberUniversalDownloader.png debian/cyber-universal-downloader/usr/share/icons/hicolor/$${s}x$${s}/apps/io.github.cud.CyberUniversalDownloader.png; \
+	done

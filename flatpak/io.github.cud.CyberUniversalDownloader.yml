@@ -1,0 +1,57 @@
+# Cyber Universal Downloader (CUD)
+# Author:    www.tca.ac.tz  <https://www.tca.ac.tz>
+# Copyright: (c) 2026 www.tca.ac.tz
+# License:   MIT (see LICENSE)    SPDX-License-Identifier: MIT
+# Flatpak manifest. Build with:
+#   flatpak-builder --user --install --force-clean build-dir flatpak/io.github.cud.CyberUniversalDownloader.yml
+# NOTE: runtime version and the source checksums below must be filled in / bumped before a real
+# build (this file was written without network access and has not been built).
+app-id: io.github.cud.CyberUniversalDownloader
+runtime: org.gnome.Platform
+runtime-version: "48"          # use a currently supported GNOME runtime
+sdk: org.gnome.Sdk
+command: cud-gui
+finish-args:
+  - --share=network
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --filesystem=xdg-download     # destination folders; others via the file chooser portal
+  - --talk-name=org.freedesktop.secrets   # keyring for the proxy password
+modules:
+  - name: python-deps
+    buildsystem: simple
+    build-commands:
+      - pip3 install --prefix=/app --no-deps ./yt_dlp-*.whl ./keyring-*.whl
+    sources:
+      # Generate exact entries with flatpak-pip-generator; placeholders shown here.
+      - type: file
+        url: https://files.pythonhosted.org/REPLACE/yt_dlp-VERSION-py3-none-any.whl
+        sha256: REPLACE_WITH_REAL_SHA256
+      - type: file
+        url: https://files.pythonhosted.org/REPLACE/keyring-VERSION-py3-none-any.whl
+        sha256: REPLACE_WITH_REAL_SHA256
+  - name: aria2
+    buildsystem: autotools
+    config-opts: [--without-libxml2, --with-openssl, --disable-nls]
+    sources:
+      - type: archive
+        url: https://github.com/aria2/aria2/releases/download/release-1.37.0/aria2-1.37.0.tar.xz
+        sha256: REPLACE_WITH_REAL_SHA256
+  - name: httrack
+    buildsystem: autotools
+    sources:
+      - type: archive
+        url: https://mirror.httrack.com/httrack-3.49.2.tar.gz
+        sha256: REPLACE_WITH_REAL_SHA256
+  - name: cud
+    buildsystem: simple
+    build-commands:
+      - pip3 install --prefix=/app --no-deps .
+      - install -Dm644 data/io.github.cud.CyberUniversalDownloader.desktop -t /app/share/applications
+      - install -Dm644 data/io.github.cud.CyberUniversalDownloader.metainfo.xml -t /app/share/metainfo
+      - install -Dm644 src/cud/gui/assets/icons/hicolor/256x256/apps/io.github.cud.CyberUniversalDownloader.png -t /app/share/icons/hicolor/256x256/apps
+    sources:
+      - type: dir
+        path: ..

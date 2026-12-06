@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Cyber Universal Downloader (CUD) | Author: www.tca.ac.tz <https://www.tca.ac.tz> | License: MIT -->
+<component type="desktop-application">
+  <id>io.github.cud.CyberUniversalDownloader</id>
+  <name>Cyber Universal Downloader</name>
+  <developer id="tz.ac.tca"><name>www.tca.ac.tz</name></developer>
+  <url type="homepage">https://www.tca.ac.tz</url>
+  <summary>A universal download manager</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <description>
+    <p>Download files, videos, torrents and whole websites with a simple queue, history and an optional command line.
+    Uses yt-dlp, aria2, HTTrack and a built-in adaptive website crawler.</p>
+  </description>
+  <launchable type="desktop-id">io.github.cud.CyberUniversalDownloader.desktop</launchable>
+  <releases><release version="1.0.0" date="2026-11-30"/></releases>
+  <content_rating type="oars-1.1"/>
+</component>

@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cyber-universal-downloader"
+version = "1.0.0"
+authors = [{ name = "www.tca.ac.tz" }]
+description = "A universal download manager for Linux (GTK 4)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+keywords = ["download-manager", "yt-dlp", "aria2", "httrack", "gtk4"]
+
+[project.urls]
+Homepage = "https://www.tca.ac.tz"
+dependencies = [
+    "PyGObject>=3.46",
+]
+
+[project.optional-dependencies]
+keyring = ["keyring>=24"]
+dev = ["pytest>=8", "ruff>=0.5", "mypy>=1.10"]
+
+[project.scripts]
+cud = "cud.cli:main"
+
+[project.gui-scripts]
+cud-gui = "cud.main:run_gui"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"cud.core" = ["schema.sql"]
+"cud.gui" = ["assets/*.png", "assets/icons/hicolor/*/apps/*.png"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"

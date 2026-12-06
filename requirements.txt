@@ -1,0 +1,4 @@
+# Python dependencies. Engines are separate programs (see README):
+# yt-dlp, aria2, httrack are required for their features; archivebox, gallery-dl are optional.
+PyGObject>=3.46
+keyring>=24   # optional: stores the proxy password in the system keyring
