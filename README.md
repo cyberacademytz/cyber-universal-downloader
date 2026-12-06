@@ -26,24 +26,6 @@ what the link is, picks the right engine, and shows everything in one queue with
 
 <img width="1920" height="1044" alt="cud" src="https://github.com/user-attachments/assets/7e56ab24-fa12-4d8b-b0d8-86de2ecbff2b" />
 
-## What you get
-
-- **Paste and go.** Paste a link (CUD even notices links on your clipboard), pick a folder, press **Download**.
-  The source is detected automatically, or you can choose it by its logo.
-- **26 named sources** with their own logos in the source picker, plus Direct file, Torrent and Website.
-- **A real queue.** Active, Paused, Completed, Failed and Canceled tabs, with pause, resume, cancel and retry.
-  Progress, speed and time left update live. Failed downloads retry on their own with a growing delay,
-  and the queue is still there after a restart.
-- **Clean file names.** Videos are saved as `My Video.mp4`, not `My Video [a1B2c3D4e5F].mp4`. Name clashes get
-  a number: `My Video (1).mp4`.
-- **A recent list that stays short.** Home shows your latest three downloads with live status. Everything older is
-  searchable in **Library** (filter by platform, type, status, date or folder).
-- **Websites that actually download.** CUD picks the best technique for each site and falls back automatically
-  (see [Website downloads](#website-downloads)).
-- **Comfortable to look at.** A dark theme by default, a light theme if you prefer, keyboard navigation and
-  screen-reader labels.
-- **Careful by design.** No shell commands are ever built from text, file names are sanitised, destinations are
-  validated, and passwords and tokens are kept out of the history and the logs.
 
 ## Install
 
@@ -109,13 +91,6 @@ Run `cud engines` at any time to see which engines are installed.
 3. **Pick a folder** and, if you like, adjust the options. Only the options that make sense for the link appear:
    quality and format for video, connections for files, depth and limits for websites.
 4. Press **Download**. It moves to the queue straight away.
-
-Handy to know:
-
-- **Queue → Clear finished** and **Home → Clear** tidy up the lists. **Library → Clear history…** removes records.
-  Your downloaded files are never deleted by these buttons.
-- The folder button on a finished download opens the folder it was saved in and highlights the file.
-- Closing the window pauses running downloads and puts them back in the queue, so they continue next time.
 
 ## Command line
 
@@ -193,50 +168,6 @@ grep -E "crawl|fetch failed|robots" ~/.local/share/cud/cud.log | tail -20
 CUD does not handle logins or cookies.
 
 **The list looks out of date.** Close and reopen CUD once; it refreshes on its own every second while it is open.
-
-## Responsible use
-
-Use CUD to download content you own, content you are explicitly allowed to download, public or openly licensed
-material, or material the source website's terms permit. Respect copyright, privacy, rate limits and `robots.txt`.
-CUD honours `robots.txt` for website downloads and has no features to bypass logins, authentication, paywalls, DRM
-or other access restrictions. You are responsible for how you use what you download.
-
-## For developers
-
-```bash
-python3 -m unittest discover -s tests -t .     # or: pytest
-```
-
-The tests cover URL routing, the queue, file-name safety, settings, the database, the command line, the engine
-adapters (including a fake aria2 server) and the website crawler against a local test site.
-The window itself is not covered by automated tests.
-
-```
-src/cud/
-  core/      models, router, queue manager, database, settings, paths, security
-  engines/   yt-dlp, aria2, HTTrack, ArchiveBox, gallery-dl, website engine, built-in crawler
-  gui/       GTK 4 pages, styling and bundled assets
-  cli.py     the cud command
-packaging/   build_deb.sh (reproducible .deb)        flatpak/   manifest (needs real checksums)
-docs/        architecture.md, schema.sql            tools/     asset and header helpers
-```
-
-- See [docs/architecture.md](docs/architecture.md) for how the pieces fit together and
-  [docs/schema.sql](docs/schema.sql) for the database.
-- To support a new site, add its domain in `core/router.py`. To add an engine, subclass `engines.base.Engine`
-  and register it in `engines/__init__.py`.
-- Platform badges in the source picker are simple stand-in marks in each service's brand colour
-  (`tools/make_platform_icons.py`). To use an official logo, drop `<id>.svg` or `<id>.png` into
-  `src/cud/gui/assets/platforms/`.
-
-## Known limitations
-
-- aria2 has no true sequential torrent mode; "sequential" only prefers the start and end of files.
-- Website copies of very dynamic pages show a snapshot; features that need a live server (search boxes, logins,
-  forms) will not work offline.
-- JavaScript rendering is a static snapshot taken after the page settles; content that appears only after scrolling
-  or clicking may be missing.
-- The Flatpak manifest in `flatpak/` still has placeholder checksums.
 
 ## Author and licence
 
