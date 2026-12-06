@@ -24,18 +24,7 @@ Downloading things on Linux usually means juggling several tools: one for videos
 for copying websites, each with its own flags. CUD puts them behind one simple screen. You paste a link, it works out
 what the link is, picks the right engine, and shows everything in one queue with live progress.
 
-It does not try to reinvent site extraction. It stands on well-maintained projects and adds the part that
-is usually missing: a friendly interface, a reliable queue, and sensible defaults.
-
-| You want to download | CUD uses |
-|---|---|
-| Video or audio (YouTube, Vimeo, Reddit, X, TikTok, Instagram, Facebook, Twitch, SoundCloud and more) | [yt-dlp](https://github.com/yt-dlp/yt-dlp) |
-| Direct files over HTTP, HTTPS or FTP, and torrents or magnet links | [aria2](https://aria2.github.io/) (through its JSON-RPC interface) |
-| A website for offline reading | [HTTrack](https://www.httrack.com/) plus CUD's own built-in crawler and optional JavaScript rendering |
-| A page archive (HTML, PDF, screenshot, WARC) *(optional)* | [ArchiveBox](https://archivebox.io/) |
-| Image galleries (Imgur, Flickr, Pixiv, ArtStation and more) *(optional)* | [gallery-dl](https://github.com/mikf/gallery-dl) |
-
-![Queue screen](docs/screenshots/queue.png)
+<img width="1920" height="1044" alt="cud" src="https://github.com/user-attachments/assets/7e56ab24-fa12-4d8b-b0d8-86de2ecbff2b" />
 
 ## What you get
 
